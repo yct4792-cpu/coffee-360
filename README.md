@@ -10,7 +10,10 @@ A bilingual (Chinese / English) 3D coffee encyclopedia, from bean to cup. 100 it
 - **Latte art (34):** hearts, tulips, rosettas, swans and etching, each with move-by-move guides for cup tilt, jug angle, spout height and position, seen from the side, the top and the barista's view
 - **Tools page:** a brew-ratio calculator for 11 methods and a "fix my coffee" helper
 
-## Run it
+## Play it
+Once GitHub Pages is on, the app runs from the `docs/` folder at https://yct4792-cpu.github.io/coffee-360/
+
+## Run it locally
 Open `src/index.html` through any local web server, for example:
 
 ```
@@ -21,7 +24,7 @@ Then open http://localhost:8000 on a computer or phone. It installs as an app (P
 
 ## Build and test
 ```
-python3 tools/build.py          # builds app/ (installable, with service worker) and app.zip
+python3 tools/build.py          # builds app/ (installable, with service worker) and app.zip; copy app/ to docs/ for GitHub Pages
 npm install                     # only for the test tools
 node tools/check.js src         # headless check of every item, step and slider
 node tools/shot.js --file c-drinks3.js --steps   # screenshots into test/shots/
