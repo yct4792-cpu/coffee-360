@@ -3,3 +3,8 @@ test/
 app/
 app.zip
 pub*/
+node_modules
+test/
+app/
+app.zip
+v21/shots/

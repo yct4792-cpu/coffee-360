@@ -33,7 +33,7 @@
     pm.dispose();
     return renderer;
   }
-  H.webgl = function () { try { getRenderer(); return true; } catch (e) { return false; } };
+  H.webgl = function () { try { var c = document.createElement('canvas'); if (!(c.getContext('webgl2') || c.getContext('webgl'))) return false; getRenderer(); return true; } catch (e) { return false; } };
 
   function makeWorld(item, S) {
     var scene = new T.Scene();

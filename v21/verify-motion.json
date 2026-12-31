@@ -1,0 +1,2587 @@
+{
+ "art-heart": {
+  "id": "art-heart",
+  "kind": "free",
+  "moves": 6,
+  "checks": {
+   "noJumps": {
+    "pass": true,
+    "maxSpeed_cm_s": 14.6
+   },
+   "pitcherClearsRim": {
+    "pass": true,
+    "stepsWithFlow": 196,
+    "stepsHeightRaisedToClear": 0
+   },
+   "toolInsideCup": {
+    "pass": true
+   },
+   "noVolumeWithoutFlow": {
+    "pass": true
+   },
+   "noWhiteWithoutFlow": {
+    "pass": true
+   },
+   "noChocolateWithoutSauce": {
+    "pass": true
+   },
+   "whiteOnlyNearStream": {
+    "pass": true,
+    "framesWithRemoteWhite": 0
+   },
+   "noSpill": {
+    "pass": true
+   },
+   "replayDeterministic": {
+    "pass": true,
+    "maxDiff": 0
+   },
+   "leftHandMirrors": {
+    "pass": true,
+    "iou": 1
+   },
+   "aimRight1cmMovesDesign": {
+    "pass": true,
+    "shift_cm": 1,
+    "iouWithCorrect": 0.483
+   },
+   "tooHighGivesLessWhite": {
+    "pass": true,
+    "area_cm2": 0.54,
+    "ofCorrect": 0.04
+   },
+   "tooFastChangesResult": {
+    "pass": true,
+    "iouWithCorrect": 0.561,
+    "fill": 1.02,
+    "spill": true
+   },
+   "milkTextureChangesResult": {
+    "pass": true,
+    "runnyIou": 0.318,
+    "dryIou": 0.401
+   },
+   "endsWithWhite": {
+    "pass": true,
+    "area_cm2": 14.63
+   }
+  },
+  "final": {
+   "area_cm2": 14.63,
+   "cx": 0,
+   "cy": -0.89,
+   "sym": 1,
+   "poured_ml": 163,
+   "seconds": 10.3
+  },
+  "pass": true
+ },
+ "art-tulip-3": {
+  "id": "art-tulip-3",
+  "kind": "free",
+  "moves": 12,
+  "checks": {
+   "noJumps": {
+    "pass": true,
+    "maxSpeed_cm_s": 14.6
+   },
+   "pitcherClearsRim": {
+    "pass": true,
+    "stepsWithFlow": 200,
+    "stepsHeightRaisedToClear": 24
+   },
+   "toolInsideCup": {
+    "pass": true
+   },
+   "noVolumeWithoutFlow": {
+    "pass": true
+   },
+   "noWhiteWithoutFlow": {
+    "pass": true
+   },
+   "noChocolateWithoutSauce": {
+    "pass": true
+   },
+   "whiteOnlyNearStream": {
+    "pass": true,
+    "framesWithRemoteWhite": 0
+   },
+   "noSpill": {
+    "pass": true
+   },
+   "replayDeterministic": {
+    "pass": true,
+    "maxDiff": 0
+   },
+   "leftHandMirrors": {
+    "pass": true,
+    "iou": 1
+   },
+   "aimRight1cmMovesDesign": {
+    "pass": true,
+    "shift_cm": 0.99,
+    "iouWithCorrect": 0.413
+   },
+   "tooHighGivesLessWhite": {
+    "pass": true,
+    "area_cm2": 0.63,
+    "ofCorrect": 0.05
+   },
+   "tooFastChangesResult": {
+    "pass": true,
+    "iouWithCorrect": 0.524,
+    "fill": 1.01,
+    "spill": true
+   },
+   "milkTextureChangesResult": {
+    "pass": true,
+    "runnyIou": 0.203,
+    "dryIou": 0.407
+   },
+   "endsWithWhite": {
+    "pass": true,
+    "area_cm2": 12.3
+   }
+  },
+  "final": {
+   "area_cm2": 12.3,
+   "cx": 0,
+   "cy": -1.21,
+   "sym": 1,
+   "poured_ml": 162,
+   "seconds": 12
+  },
+  "pass": true
+ },
+ "art-rosetta": {
+  "id": "art-rosetta",
+  "kind": "free",
+  "moves": 7,
+  "checks": {
+   "noJumps": {
+    "pass": true,
+    "maxSpeed_cm_s": 21.1
+   },
+   "pitcherClearsRim": {
+    "pass": true,
+    "stepsWithFlow": 225,
+    "stepsHeightRaisedToClear": 3
+   },
+   "toolInsideCup": {
+    "pass": true
+   },
+   "noVolumeWithoutFlow": {
+    "pass": true
+   },
+   "noWhiteWithoutFlow": {
+    "pass": true
+   },
+   "noChocolateWithoutSauce": {
+    "pass": true
+   },
+   "whiteOnlyNearStream": {
+    "pass": true,
+    "framesWithRemoteWhite": 0
+   },
+   "noSpill": {
+    "pass": true
+   },
+   "replayDeterministic": {
+    "pass": true,
+    "maxDiff": 0
+   },
+   "leftHandMirrors": {
+    "pass": true,
+    "iou": 1
+   },
+   "aimRight1cmMovesDesign": {
+    "pass": true,
+    "shift_cm": 0.97,
+    "iouWithCorrect": 0.59
+   },
+   "tooHighGivesLessWhite": {
+    "pass": true,
+    "area_cm2": 0.03,
+    "ofCorrect": 0
+   },
+   "tooFastChangesResult": {
+    "pass": true,
+    "iouWithCorrect": 0.693,
+    "fill": 1.14,
+    "spill": true
+   },
+   "milkTextureChangesResult": {
+    "pass": true,
+    "runnyIou": 0.398,
+    "dryIou": 0.635
+   },
+   "endsWithWhite": {
+    "pass": true,
+    "area_cm2": 24.34
+   }
+  },
+  "final": {
+   "area_cm2": 24.34,
+   "cx": -0.02,
+   "cy": -0.63,
+   "sym": 0.991,
+   "poured_ml": 186,
+   "seconds": 11.8
+  },
+  "pass": true
+ },
+ "art-etch-flower": {
+  "id": "art-etch-flower",
+  "kind": "etch",
+  "moves": 6,
+  "checks": {
+   "noJumps": {
+    "pass": true,
+    "maxSpeed_cm_s": 20.2
+   },
+   "pitcherClearsRim": {
+    "pass": true,
+    "stepsWithFlow": 206,
+    "stepsHeightRaisedToClear": 0
+   },
+   "toolInsideCup": {
+    "pass": true
+   },
+   "noVolumeWithoutFlow": {
+    "pass": true
+   },
+   "noWhiteWithoutFlow": {
+    "pass": true
+   },
+   "noChocolateWithoutSauce": {
+    "pass": true
+   },
+   "whiteOnlyNearStream": {
+    "pass": true,
+    "framesWithRemoteWhite": 0
+   },
+   "noSpill": {
+    "pass": true
+   },
+   "replayDeterministic": {
+    "pass": true,
+    "maxDiff": 0
+   },
+   "leftHandMirrors": {
+    "pass": true,
+    "iou": 1
+   },
+   "aimRight1cmMovesDesign": {
+    "pass": true,
+    "shift_cm": 1.04,
+    "iouWithCorrect": 0.597
+   },
+   "tooHighGivesLessWhite": {
+    "pass": true,
+    "area_cm2": 0.1,
+    "ofCorrect": 0
+   },
+   "tooFastChangesResult": {
+    "pass": true,
+    "iouWithCorrect": 0.552,
+    "fill": 1.21,
+    "spill": true
+   },
+   "milkTextureChangesResult": {
+    "pass": true,
+    "runnyIou": 0.404,
+    "dryIou": 0.2
+   },
+   "flowerHalfway4Petals4Dots": {
+    "pass": true,
+    "order_from_12": "PPPPDDDD"
+   },
+   "flowerCentreDotKept": {
+    "pass": true,
+    "choc": 0.8
+   }
+  },
+  "final": {
+   "area_cm2": 26.72,
+   "cx": 0,
+   "cy": -0.01,
+   "sym": 1,
+   "poured_ml": 198,
+   "seconds": 22.5
+  },
+  "pass": true
+ },
+ "art-choc-web": {
+  "id": "art-choc-web",
+  "kind": "etch",
+  "moves": 6,
+  "checks": {
+   "noJumps": {
+    "pass": true,
+    "maxSpeed_cm_s": 20.2
+   },
+   "pitcherClearsRim": {
+    "pass": true,
+    "stepsWithFlow": 206,
+    "stepsHeightRaisedToClear": 0
+   },
+   "toolInsideCup": {
+    "pass": true
+   },
+   "noVolumeWithoutFlow": {
+    "pass": true
+   },
+   "noWhiteWithoutFlow": {
+    "pass": true
+   },
+   "noChocolateWithoutSauce": {
+    "pass": true
+   },
+   "whiteOnlyNearStream": {
+    "pass": true,
+    "framesWithRemoteWhite": 0
+   },
+   "noSpill": {
+    "pass": true
+   },
+   "replayDeterministic": {
+    "pass": true,
+    "maxDiff": 0
+   },
+   "leftHandMirrors": {
+    "pass": true,
+    "iou": 1
+   },
+   "aimRight1cmMovesDesign": {
+    "pass": true,
+    "shift_cm": 0.86,
+    "iouWithCorrect": 0.664
+   },
+   "tooHighGivesLessWhite": {
+    "pass": true,
+    "area_cm2": 0.28,
+    "ofCorrect": 0.01
+   },
+   "tooFastChangesResult": {
+    "pass": true,
+    "iouWithCorrect": 0.571,
+    "fill": 1.21,
+    "spill": true
+   },
+   "milkTextureChangesResult": {
+    "pass": true,
+    "runnyIou": 0.523,
+    "dryIou": 0.34
+   },
+   "webEightDiameters22_5deg": {
+    "pass": true
+   },
+   "webSpiralFourTurns": {
+    "pass": true,
+    "turns": 4
+   }
+  },
+  "final": {
+   "area_cm2": 27.88,
+   "cx": -0.02,
+   "cy": -0.06,
+   "sym": 0.993,
+   "poured_ml": 198,
+   "seconds": 23.9
+  },
+  "pass": true
+ },
+ "art-solid-heart": {
+  "id": "art-solid-heart",
+  "kind": "free",
+  "moves": 5,
+  "checks": {
+   "noJumps": {
+    "pass": true,
+    "maxSpeed_cm_s": 16.6
+   },
+   "pitcherClearsRim": {
+    "pass": true,
+    "stepsWithFlow": 190,
+    "stepsHeightRaisedToClear": 0
+   },
+   "toolInsideCup": {
+    "pass": true
+   },
+   "noVolumeWithoutFlow": {
+    "pass": true
+   },
+   "noWhiteWithoutFlow": {
+    "pass": true
+   },
+   "noChocolateWithoutSauce": {
+    "pass": true
+   },
+   "whiteOnlyNearStream": {
+    "pass": true,
+    "framesWithRemoteWhite": 0
+   },
+   "noSpill": {
+    "pass": true
+   },
+   "replayDeterministic": {
+    "pass": true,
+    "maxDiff": 0
+   },
+   "leftHandMirrors": {
+    "pass": true,
+    "iou": 1
+   },
+   "aimRight1cmMovesDesign": {
+    "pass": true,
+    "shift_cm": 1,
+    "iouWithCorrect": 0.557
+   },
+   "tooHighGivesLessWhite": {
+    "pass": true,
+    "area_cm2": 0.13,
+    "ofCorrect": 0.01
+   },
+   "tooFastChangesResult": {
+    "pass": true,
+    "iouWithCorrect": 0.543,
+    "fill": 1.03,
+    "spill": true
+   },
+   "milkTextureChangesResult": {
+    "pass": true,
+    "runnyIou": 0.261,
+    "dryIou": 0.348
+   },
+   "endsWithWhite": {
+    "pass": true,
+    "area_cm2": 15.96
+   }
+  },
+  "final": {
+   "area_cm2": 15.96,
+   "cx": 0,
+   "cy": -0.91,
+   "sym": 1,
+   "poured_ml": 166,
+   "seconds": 10
+  },
+  "pass": true
+ },
+ "art-inverted-heart": {
+  "id": "art-inverted-heart",
+  "kind": "free",
+  "moves": 6,
+  "checks": {
+   "noJumps": {
+    "pass": true,
+    "maxSpeed_cm_s": 22.2
+   },
+   "pitcherClearsRim": {
+    "pass": true,
+    "stepsWithFlow": 189,
+    "stepsHeightRaisedToClear": 57
+   },
+   "toolInsideCup": {
+    "pass": true
+   },
+   "noVolumeWithoutFlow": {
+    "pass": true
+   },
+   "noWhiteWithoutFlow": {
+    "pass": true
+   },
+   "noChocolateWithoutSauce": {
+    "pass": true
+   },
+   "whiteOnlyNearStream": {
+    "pass": true,
+    "framesWithRemoteWhite": 0
+   },
+   "noSpill": {
+    "pass": true
+   },
+   "replayDeterministic": {
+    "pass": true,
+    "maxDiff": 0
+   },
+   "leftHandMirrors": {
+    "pass": true,
+    "iou": 1
+   },
+   "aimRight1cmMovesDesign": {
+    "pass": true,
+    "shift_cm": 0.93,
+    "iouWithCorrect": 0.475
+   },
+   "tooHighGivesLessWhite": {
+    "pass": true,
+    "area_cm2": 0.07,
+    "ofCorrect": 0.01
+   },
+   "tooFastChangesResult": {
+    "pass": true,
+    "iouWithCorrect": 0.439,
+    "fill": 0.99,
+    "spill": false
+   },
+   "milkTextureChangesResult": {
+    "pass": true,
+    "runnyIou": 0.128,
+    "dryIou": 0.556
+   },
+   "endsWithWhite": {
+    "pass": true,
+    "area_cm2": 9.57
+   }
+  },
+  "final": {
+   "area_cm2": 9.57,
+   "cx": 0,
+   "cy": -2.11,
+   "sym": 1,
+   "poured_ml": 157,
+   "seconds": 10.5
+  },
+  "pass": true
+ },
+ "art-onion-heart": {
+  "id": "art-onion-heart",
+  "kind": "free",
+  "moves": 6,
+  "checks": {
+   "noJumps": {
+    "pass": true,
+    "maxSpeed_cm_s": 14.6
+   },
+   "pitcherClearsRim": {
+    "pass": true,
+    "stepsWithFlow": 204,
+    "stepsHeightRaisedToClear": 0
+   },
+   "toolInsideCup": {
+    "pass": true
+   },
+   "noVolumeWithoutFlow": {
+    "pass": true
+   },
+   "noWhiteWithoutFlow": {
+    "pass": true
+   },
+   "noChocolateWithoutSauce": {
+    "pass": true
+   },
+   "whiteOnlyNearStream": {
+    "pass": true,
+    "framesWithRemoteWhite": 0
+   },
+   "noSpill": {
+    "pass": true
+   },
+   "replayDeterministic": {
+    "pass": true,
+    "maxDiff": 0
+   },
+   "leftHandMirrors": {
+    "pass": true,
+    "iou": 1
+   },
+   "aimRight1cmMovesDesign": {
+    "pass": true,
+    "shift_cm": 1,
+    "iouWithCorrect": 0.508
+   },
+   "tooHighGivesLessWhite": {
+    "pass": true,
+    "area_cm2": 0.23,
+    "ofCorrect": 0.01
+   },
+   "tooFastChangesResult": {
+    "pass": true,
+    "iouWithCorrect": 0.57,
+    "fill": 1.06,
+    "spill": true
+   },
+   "milkTextureChangesResult": {
+    "pass": true,
+    "runnyIou": 0.316,
+    "dryIou": 0.373
+   },
+   "endsWithWhite": {
+    "pass": true,
+    "area_cm2": 16.98
+   }
+  },
+  "final": {
+   "area_cm2": 16.98,
+   "cx": 0,
+   "cy": -0.89,
+   "sym": 1,
+   "poured_ml": 170,
+   "seconds": 10.7
+  },
+  "pass": true
+ },
+ "art-ripple-heart": {
+  "id": "art-ripple-heart",
+  "kind": "free",
+  "moves": 6,
+  "checks": {
+   "noJumps": {
+    "pass": true,
+    "maxSpeed_cm_s": 14.6
+   },
+   "pitcherClearsRim": {
+    "pass": true,
+    "stepsWithFlow": 200,
+    "stepsHeightRaisedToClear": 0
+   },
+   "toolInsideCup": {
+    "pass": true
+   },
+   "noVolumeWithoutFlow": {
+    "pass": true
+   },
+   "noWhiteWithoutFlow": {
+    "pass": true
+   },
+   "noChocolateWithoutSauce": {
+    "pass": true
+   },
+   "whiteOnlyNearStream": {
+    "pass": true,
+    "framesWithRemoteWhite": 0
+   },
+   "noSpill": {
+    "pass": true
+   },
+   "replayDeterministic": {
+    "pass": true,
+    "maxDiff": 0
+   },
+   "leftHandMirrors": {
+    "pass": true,
+    "iou": 1
+   },
+   "aimRight1cmMovesDesign": {
+    "pass": true,
+    "shift_cm": 1,
+    "iouWithCorrect": 0.51
+   },
+   "tooHighGivesLessWhite": {
+    "pass": true,
+    "area_cm2": 0,
+    "ofCorrect": 0
+   },
+   "tooFastChangesResult": {
+    "pass": true,
+    "iouWithCorrect": 0.599,
+    "fill": 1.03,
+    "spill": true
+   },
+   "milkTextureChangesResult": {
+    "pass": true,
+    "runnyIou": 0.365,
+    "dryIou": 0.494
+   },
+   "endsWithWhite": {
+    "pass": true,
+    "area_cm2": 15.68
+   }
+  },
+  "final": {
+   "area_cm2": 15.68,
+   "cx": 0,
+   "cy": -0.89,
+   "sym": 0.995,
+   "poured_ml": 166,
+   "seconds": 10.5
+  },
+  "pass": true
+ },
+ "art-heart-stack": {
+  "id": "art-heart-stack",
+  "kind": "free",
+  "moves": 12,
+  "checks": {
+   "noJumps": {
+    "pass": true,
+    "maxSpeed_cm_s": 14.6
+   },
+   "pitcherClearsRim": {
+    "pass": true,
+    "stepsWithFlow": 206,
+    "stepsHeightRaisedToClear": 30
+   },
+   "toolInsideCup": {
+    "pass": true
+   },
+   "noVolumeWithoutFlow": {
+    "pass": true
+   },
+   "noWhiteWithoutFlow": {
+    "pass": true
+   },
+   "noChocolateWithoutSauce": {
+    "pass": true
+   },
+   "whiteOnlyNearStream": {
+    "pass": true,
+    "framesWithRemoteWhite": 0
+   },
+   "noSpill": {
+    "pass": true
+   },
+   "replayDeterministic": {
+    "pass": true,
+    "maxDiff": 0
+   },
+   "leftHandMirrors": {
+    "pass": true,
+    "iou": 1
+   },
+   "aimRight1cmMovesDesign": {
+    "pass": true,
+    "shift_cm": 0.96,
+    "iouWithCorrect": 0.313
+   },
+   "tooHighGivesLessWhite": {
+    "pass": true,
+    "area_cm2": 0.49,
+    "ofCorrect": 0.05
+   },
+   "tooFastChangesResult": {
+    "pass": true,
+    "iouWithCorrect": 0.482,
+    "fill": 1.05,
+    "spill": true
+   },
+   "milkTextureChangesResult": {
+    "pass": true,
+    "runnyIou": 0.26,
+    "dryIou": 0.504
+   },
+   "endsWithWhite": {
+    "pass": true,
+    "area_cm2": 10.76
+   }
+  },
+  "final": {
+   "area_cm2": 10.76,
+   "cx": 0,
+   "cy": -1.22,
+   "sym": 1,
+   "poured_ml": 168,
+   "seconds": 12.3
+  },
+  "pass": true
+ },
+ "art-tulip-5": {
+  "id": "art-tulip-5",
+  "kind": "free",
+  "moves": 18,
+  "checks": {
+   "noJumps": {
+    "pass": true,
+    "maxSpeed_cm_s": 15.6
+   },
+   "pitcherClearsRim": {
+    "pass": true,
+    "stepsWithFlow": 193,
+    "stepsHeightRaisedToClear": 40
+   },
+   "toolInsideCup": {
+    "pass": true
+   },
+   "noVolumeWithoutFlow": {
+    "pass": true
+   },
+   "noWhiteWithoutFlow": {
+    "pass": true
+   },
+   "noChocolateWithoutSauce": {
+    "pass": true
+   },
+   "whiteOnlyNearStream": {
+    "pass": true,
+    "framesWithRemoteWhite": 0
+   },
+   "noSpill": {
+    "pass": true
+   },
+   "replayDeterministic": {
+    "pass": true,
+    "maxDiff": 0
+   },
+   "leftHandMirrors": {
+    "pass": true,
+    "iou": 1
+   },
+   "aimRight1cmMovesDesign": {
+    "pass": true,
+    "shift_cm": 0.97,
+    "iouWithCorrect": 0.439
+   },
+   "tooHighGivesLessWhite": {
+    "pass": true,
+    "area_cm2": 0.64,
+    "ofCorrect": 0.06
+   },
+   "tooFastChangesResult": {
+    "pass": true,
+    "iouWithCorrect": 0.478,
+    "fill": 1.01,
+    "spill": true
+   },
+   "milkTextureChangesResult": {
+    "pass": true,
+    "runnyIou": 0.125,
+    "dryIou": 0.528
+   },
+   "endsWithWhite": {
+    "pass": true,
+    "area_cm2": 11.17
+   }
+  },
+  "final": {
+   "area_cm2": 11.17,
+   "cx": 0,
+   "cy": -1.58,
+   "sym": 1,
+   "poured_ml": 162,
+   "seconds": 12.5
+  },
+  "pass": true
+ },
+ "art-tulip-7": {
+  "id": "art-tulip-7",
+  "kind": "free",
+  "moves": 24,
+  "checks": {
+   "noJumps": {
+    "pass": true,
+    "maxSpeed_cm_s": 16.2
+   },
+   "pitcherClearsRim": {
+    "pass": true,
+    "stepsWithFlow": 197,
+    "stepsHeightRaisedToClear": 47
+   },
+   "toolInsideCup": {
+    "pass": true
+   },
+   "noVolumeWithoutFlow": {
+    "pass": true
+   },
+   "noWhiteWithoutFlow": {
+    "pass": true
+   },
+   "noChocolateWithoutSauce": {
+    "pass": true
+   },
+   "whiteOnlyNearStream": {
+    "pass": true,
+    "framesWithRemoteWhite": 0
+   },
+   "noSpill": {
+    "pass": true
+   },
+   "replayDeterministic": {
+    "pass": true,
+    "maxDiff": 0
+   },
+   "leftHandMirrors": {
+    "pass": true,
+    "iou": 1
+   },
+   "aimRight1cmMovesDesign": {
+    "pass": true,
+    "shift_cm": 0.98,
+    "iouWithCorrect": 0.408
+   },
+   "tooHighGivesLessWhite": {
+    "pass": true,
+    "area_cm2": 0.83,
+    "ofCorrect": 0.08
+   },
+   "tooFastChangesResult": {
+    "pass": true,
+    "iouWithCorrect": 0.476,
+    "fill": 1.02,
+    "spill": true
+   },
+   "milkTextureChangesResult": {
+    "pass": true,
+    "runnyIou": 0.186,
+    "dryIou": 0.578
+   },
+   "endsWithWhite": {
+    "pass": true,
+    "area_cm2": 10.68
+   }
+  },
+  "final": {
+   "area_cm2": 10.68,
+   "cx": 0,
+   "cy": -1.45,
+   "sym": 1,
+   "poured_ml": 164,
+   "seconds": 14
+  },
+  "pass": true
+ },
+ "art-wave-tulip": {
+  "id": "art-wave-tulip",
+  "kind": "free",
+  "moves": 15,
+  "checks": {
+   "noJumps": {
+    "pass": true,
+    "maxSpeed_cm_s": 14.7
+   },
+   "pitcherClearsRim": {
+    "pass": true,
+    "stepsWithFlow": 194,
+    "stepsHeightRaisedToClear": 42
+   },
+   "toolInsideCup": {
+    "pass": true
+   },
+   "noVolumeWithoutFlow": {
+    "pass": true
+   },
+   "noWhiteWithoutFlow": {
+    "pass": true
+   },
+   "noChocolateWithoutSauce": {
+    "pass": true
+   },
+   "whiteOnlyNearStream": {
+    "pass": true,
+    "framesWithRemoteWhite": 0
+   },
+   "noSpill": {
+    "pass": true
+   },
+   "replayDeterministic": {
+    "pass": true,
+    "maxDiff": 0
+   },
+   "leftHandMirrors": {
+    "pass": true,
+    "iou": 1
+   },
+   "aimRight1cmMovesDesign": {
+    "pass": true,
+    "shift_cm": 0.95,
+    "iouWithCorrect": 0.469
+   },
+   "tooHighGivesLessWhite": {
+    "pass": true,
+    "area_cm2": 0.02,
+    "ofCorrect": 0
+   },
+   "tooFastChangesResult": {
+    "pass": true,
+    "iouWithCorrect": 0.516,
+    "fill": 1.02,
+    "spill": true
+   },
+   "milkTextureChangesResult": {
+    "pass": true,
+    "runnyIou": 0.103,
+    "dryIou": 0.572
+   },
+   "endsWithWhite": {
+    "pass": true,
+    "area_cm2": 11.69
+   }
+  },
+  "final": {
+   "area_cm2": 11.69,
+   "cx": -0.01,
+   "cy": -1.71,
+   "sym": 0.984,
+   "poured_ml": 163,
+   "seconds": 12
+  },
+  "pass": true
+ },
+ "art-wing-tulip": {
+  "id": "art-wing-tulip",
+  "kind": "free",
+  "moves": 12,
+  "checks": {
+   "noJumps": {
+    "pass": true,
+    "maxSpeed_cm_s": 30.8
+   },
+   "pitcherClearsRim": {
+    "pass": true,
+    "stepsWithFlow": 213,
+    "stepsHeightRaisedToClear": 14
+   },
+   "toolInsideCup": {
+    "pass": true
+   },
+   "noVolumeWithoutFlow": {
+    "pass": true
+   },
+   "noWhiteWithoutFlow": {
+    "pass": true
+   },
+   "noChocolateWithoutSauce": {
+    "pass": true
+   },
+   "whiteOnlyNearStream": {
+    "pass": true,
+    "framesWithRemoteWhite": 0
+   },
+   "noSpill": {
+    "pass": true
+   },
+   "replayDeterministic": {
+    "pass": true,
+    "maxDiff": 0
+   },
+   "leftHandMirrors": {
+    "pass": true,
+    "iou": 1
+   },
+   "aimRight1cmMovesDesign": {
+    "pass": true,
+    "shift_cm": 0.84,
+    "iouWithCorrect": 0.646
+   },
+   "tooHighGivesLessWhite": {
+    "pass": true,
+    "area_cm2": 1.75,
+    "ofCorrect": 0.08
+   },
+   "tooFastChangesResult": {
+    "pass": true,
+    "iouWithCorrect": 0.663,
+    "fill": 1.08,
+    "spill": true
+   },
+   "milkTextureChangesResult": {
+    "pass": true,
+    "runnyIou": 0.305,
+    "dryIou": 0.618
+   },
+   "endsWithWhite": {
+    "pass": true,
+    "area_cm2": 20.73
+   }
+  },
+  "final": {
+   "area_cm2": 20.73,
+   "cx": 0,
+   "cy": -1.13,
+   "sym": 0.994,
+   "poured_ml": 175,
+   "seconds": 12.6
+  },
+  "pass": true
+ },
+ "art-inverted-tulip": {
+  "id": "art-inverted-tulip",
+  "kind": "free",
+  "moves": 12,
+  "checks": {
+   "noJumps": {
+    "pass": true,
+    "maxSpeed_cm_s": 18.6
+   },
+   "pitcherClearsRim": {
+    "pass": true,
+    "stepsWithFlow": 172,
+    "stepsHeightRaisedToClear": 20
+   },
+   "toolInsideCup": {
+    "pass": true
+   },
+   "noVolumeWithoutFlow": {
+    "pass": true
+   },
+   "noWhiteWithoutFlow": {
+    "pass": true
+   },
+   "noChocolateWithoutSauce": {
+    "pass": true
+   },
+   "whiteOnlyNearStream": {
+    "pass": true,
+    "framesWithRemoteWhite": 0
+   },
+   "noSpill": {
+    "pass": true
+   },
+   "replayDeterministic": {
+    "pass": true,
+    "maxDiff": 0
+   },
+   "leftHandMirrors": {
+    "pass": true,
+    "iou": 1
+   },
+   "aimRight1cmMovesDesign": {
+    "pass": true,
+    "shift_cm": 1,
+    "iouWithCorrect": 0.274
+   },
+   "tooHighGivesLessWhite": {
+    "pass": true,
+    "area_cm2": 0,
+    "ofCorrect": 0
+   },
+   "tooFastChangesResult": {
+    "pass": true,
+    "iouWithCorrect": 0.509,
+    "fill": 0.86,
+    "spill": false
+   },
+   "milkTextureChangesResult": {
+    "pass": true,
+    "runnyIou": 0.339,
+    "dryIou": 0.59
+   },
+   "endsWithWhite": {
+    "pass": true,
+    "area_cm2": 7.23
+   }
+  },
+  "final": {
+   "area_cm2": 7.23,
+   "cx": 0,
+   "cy": 0.49,
+   "sym": 1,
+   "poured_ml": 135,
+   "seconds": 11
+  },
+  "pass": true
+ },
+ "art-lotus": {
+  "id": "art-lotus",
+  "kind": "free",
+  "moves": 12,
+  "checks": {
+   "noJumps": {
+    "pass": true,
+    "maxSpeed_cm_s": 33.4
+   },
+   "pitcherClearsRim": {
+    "pass": true,
+    "stepsWithFlow": 214,
+    "stepsHeightRaisedToClear": 22
+   },
+   "toolInsideCup": {
+    "pass": true
+   },
+   "noVolumeWithoutFlow": {
+    "pass": true
+   },
+   "noWhiteWithoutFlow": {
+    "pass": true
+   },
+   "noChocolateWithoutSauce": {
+    "pass": true
+   },
+   "whiteOnlyNearStream": {
+    "pass": true,
+    "framesWithRemoteWhite": 0
+   },
+   "noSpill": {
+    "pass": true
+   },
+   "replayDeterministic": {
+    "pass": true,
+    "maxDiff": 0
+   },
+   "leftHandMirrors": {
+    "pass": true,
+    "iou": 1
+   },
+   "aimRight1cmMovesDesign": {
+    "pass": true,
+    "shift_cm": 0.84,
+    "iouWithCorrect": 0.664
+   },
+   "tooHighGivesLessWhite": {
+    "pass": true,
+    "area_cm2": 1.17,
+    "ofCorrect": 0.05
+   },
+   "tooFastChangesResult": {
+    "pass": true,
+    "iouWithCorrect": 0.671,
+    "fill": 1.09,
+    "spill": true
+   },
+   "milkTextureChangesResult": {
+    "pass": true,
+    "runnyIou": 0.208,
+    "dryIou": 0.622
+   },
+   "endsWithWhite": {
+    "pass": true,
+    "area_cm2": 21.7
+   }
+  },
+  "final": {
+   "area_cm2": 21.7,
+   "cx": 0,
+   "cy": -1,
+   "sym": 0.995,
+   "poured_ml": 177,
+   "seconds": 12.5
+  },
+  "pass": true
+ },
+ "art-tulip-wings": {
+  "id": "art-tulip-wings",
+  "kind": "free",
+  "moves": 17,
+  "checks": {
+   "noJumps": {
+    "pass": true,
+    "maxSpeed_cm_s": 48.2
+   },
+   "pitcherClearsRim": {
+    "pass": true,
+    "stepsWithFlow": 225,
+    "stepsHeightRaisedToClear": 14
+   },
+   "toolInsideCup": {
+    "pass": true
+   },
+   "noVolumeWithoutFlow": {
+    "pass": true
+   },
+   "noWhiteWithoutFlow": {
+    "pass": true
+   },
+   "noChocolateWithoutSauce": {
+    "pass": true
+   },
+   "whiteOnlyNearStream": {
+    "pass": true,
+    "framesWithRemoteWhite": 0
+   },
+   "noSpill": {
+    "pass": true
+   },
+   "replayDeterministic": {
+    "pass": true,
+    "maxDiff": 0
+   },
+   "leftHandMirrors": {
+    "pass": true,
+    "iou": 1
+   },
+   "aimRight1cmMovesDesign": {
+    "pass": true,
+    "shift_cm": 0.61,
+    "iouWithCorrect": 0.495
+   },
+   "tooHighGivesLessWhite": {
+    "pass": true,
+    "area_cm2": 0.47,
+    "ofCorrect": 0.02
+   },
+   "tooFastChangesResult": {
+    "pass": true,
+    "iouWithCorrect": 0.629,
+    "fill": 1.09,
+    "spill": true
+   },
+   "milkTextureChangesResult": {
+    "pass": true,
+    "runnyIou": 0.173,
+    "dryIou": 0.499
+   },
+   "endsWithWhite": {
+    "pass": true,
+    "area_cm2": 19.65
+   }
+  },
+  "final": {
+   "area_cm2": 19.65,
+   "cx": -0.05,
+   "cy": -0.79,
+   "sym": 0.836,
+   "poured_ml": 177,
+   "seconds": 14.2
+  },
+  "pass": true
+ },
+ "art-slowsetta": {
+  "id": "art-slowsetta",
+  "kind": "free",
+  "moves": 7,
+  "checks": {
+   "noJumps": {
+    "pass": true,
+    "maxSpeed_cm_s": 14.6
+   },
+   "pitcherClearsRim": {
+    "pass": true,
+    "stepsWithFlow": 229,
+    "stepsHeightRaisedToClear": 23
+   },
+   "toolInsideCup": {
+    "pass": true
+   },
+   "noVolumeWithoutFlow": {
+    "pass": true
+   },
+   "noWhiteWithoutFlow": {
+    "pass": true
+   },
+   "noChocolateWithoutSauce": {
+    "pass": true
+   },
+   "whiteOnlyNearStream": {
+    "pass": true,
+    "framesWithRemoteWhite": 0
+   },
+   "noSpill": {
+    "pass": true
+   },
+   "replayDeterministic": {
+    "pass": true,
+    "maxDiff": 0
+   },
+   "leftHandMirrors": {
+    "pass": true,
+    "iou": 1
+   },
+   "aimRight1cmMovesDesign": {
+    "pass": true,
+    "shift_cm": 0.95,
+    "iouWithCorrect": 0.576
+   },
+   "tooHighGivesLessWhite": {
+    "pass": true,
+    "area_cm2": 0,
+    "ofCorrect": 0
+   },
+   "tooFastChangesResult": {
+    "pass": true,
+    "iouWithCorrect": 0.681,
+    "fill": 1.12,
+    "spill": true
+   },
+   "milkTextureChangesResult": {
+    "pass": true,
+    "runnyIou": 0.25,
+    "dryIou": 0.636
+   },
+   "endsWithWhite": {
+    "pass": true,
+    "area_cm2": 21.64
+   }
+  },
+  "final": {
+   "area_cm2": 21.64,
+   "cx": -0.02,
+   "cy": -0.95,
+   "sym": 0.983,
+   "poured_ml": 182,
+   "seconds": 12
+  },
+  "pass": true
+ },
+ "art-feather": {
+  "id": "art-feather",
+  "kind": "free",
+  "moves": 5,
+  "checks": {
+   "noJumps": {
+    "pass": true,
+    "maxSpeed_cm_s": 40.7
+   },
+   "pitcherClearsRim": {
+    "pass": true,
+    "stepsWithFlow": 212,
+    "stepsHeightRaisedToClear": 13
+   },
+   "toolInsideCup": {
+    "pass": true
+   },
+   "noVolumeWithoutFlow": {
+    "pass": true
+   },
+   "noWhiteWithoutFlow": {
+    "pass": true
+   },
+   "noChocolateWithoutSauce": {
+    "pass": true
+   },
+   "whiteOnlyNearStream": {
+    "pass": true,
+    "framesWithRemoteWhite": 0
+   },
+   "noSpill": {
+    "pass": true
+   },
+   "replayDeterministic": {
+    "pass": true,
+    "maxDiff": 0
+   },
+   "leftHandMirrors": {
+    "pass": true,
+    "iou": 1
+   },
+   "aimRight1cmMovesDesign": {
+    "pass": true,
+    "shift_cm": 0.9,
+    "iouWithCorrect": 0.584
+   },
+   "tooHighGivesLessWhite": {
+    "pass": true,
+    "area_cm2": 0,
+    "ofCorrect": 0
+   },
+   "tooFastChangesResult": {
+    "pass": true,
+    "iouWithCorrect": 0.674,
+    "fill": 1.07,
+    "spill": true
+   },
+   "milkTextureChangesResult": {
+    "pass": true,
+    "runnyIou": 0.311,
+    "dryIou": 0.595
+   },
+   "endsWithWhite": {
+    "pass": true,
+    "area_cm2": 19.99
+   }
+  },
+  "final": {
+   "area_cm2": 19.99,
+   "cx": 0.57,
+   "cy": -0.82,
+   "sym": 0.685,
+   "poured_ml": 173,
+   "seconds": 11.1
+  },
+  "pass": true
+ },
+ "art-reverse-rosetta": {
+  "id": "art-reverse-rosetta",
+  "kind": "free",
+  "moves": 6,
+  "checks": {
+   "noJumps": {
+    "pass": true,
+    "maxSpeed_cm_s": 18.8
+   },
+   "pitcherClearsRim": {
+    "pass": true,
+    "stepsWithFlow": 204,
+    "stepsHeightRaisedToClear": 24
+   },
+   "toolInsideCup": {
+    "pass": true
+   },
+   "noVolumeWithoutFlow": {
+    "pass": true
+   },
+   "noWhiteWithoutFlow": {
+    "pass": true
+   },
+   "noChocolateWithoutSauce": {
+    "pass": true
+   },
+   "whiteOnlyNearStream": {
+    "pass": true,
+    "framesWithRemoteWhite": 0
+   },
+   "noSpill": {
+    "pass": true
+   },
+   "replayDeterministic": {
+    "pass": true,
+    "maxDiff": 0
+   },
+   "leftHandMirrors": {
+    "pass": true,
+    "iou": 1
+   },
+   "aimRight1cmMovesDesign": {
+    "pass": true,
+    "shift_cm": 1,
+    "iouWithCorrect": 0.313
+   },
+   "tooHighGivesLessWhite": {
+    "pass": true,
+    "area_cm2": 0,
+    "ofCorrect": 0
+   },
+   "tooFastChangesResult": {
+    "pass": true,
+    "iouWithCorrect": 0.573,
+    "fill": 1.03,
+    "spill": true
+   },
+   "milkTextureChangesResult": {
+    "pass": true,
+    "runnyIou": 0.258,
+    "dryIou": 0.585
+   },
+   "endsWithWhite": {
+    "pass": true,
+    "area_cm2": 14.45
+   }
+  },
+  "final": {
+   "area_cm2": 14.45,
+   "cx": 0.01,
+   "cy": -0.21,
+   "sym": 0.979,
+   "poured_ml": 165,
+   "seconds": 11.1
+  },
+  "pass": true
+ },
+ "art-rosetta-heart": {
+  "id": "art-rosetta-heart",
+  "kind": "free",
+  "moves": 9,
+  "checks": {
+   "noJumps": {
+    "pass": true,
+    "maxSpeed_cm_s": 19.5
+   },
+   "pitcherClearsRim": {
+    "pass": true,
+    "stepsWithFlow": 215,
+    "stepsHeightRaisedToClear": 19
+   },
+   "toolInsideCup": {
+    "pass": true
+   },
+   "noVolumeWithoutFlow": {
+    "pass": true
+   },
+   "noWhiteWithoutFlow": {
+    "pass": true
+   },
+   "noChocolateWithoutSauce": {
+    "pass": true
+   },
+   "whiteOnlyNearStream": {
+    "pass": true,
+    "framesWithRemoteWhite": 0
+   },
+   "noSpill": {
+    "pass": true
+   },
+   "replayDeterministic": {
+    "pass": true,
+    "maxDiff": 0
+   },
+   "leftHandMirrors": {
+    "pass": true,
+    "iou": 1
+   },
+   "aimRight1cmMovesDesign": {
+    "pass": true,
+    "shift_cm": 0.98,
+    "iouWithCorrect": 0.553
+   },
+   "tooHighGivesLessWhite": {
+    "pass": true,
+    "area_cm2": 0.46,
+    "ofCorrect": 0.02
+   },
+   "tooFastChangesResult": {
+    "pass": true,
+    "iouWithCorrect": 0.656,
+    "fill": 1.07,
+    "spill": true
+   },
+   "milkTextureChangesResult": {
+    "pass": true,
+    "runnyIou": 0.263,
+    "dryIou": 0.615
+   },
+   "endsWithWhite": {
+    "pass": true,
+    "area_cm2": 19.87
+   }
+  },
+  "final": {
+   "area_cm2": 19.87,
+   "cx": 0,
+   "cy": -1.01,
+   "sym": 0.992,
+   "poured_ml": 173,
+   "seconds": 12
+  },
+  "pass": true
+ },
+ "art-twin-rosetta": {
+  "id": "art-twin-rosetta",
+  "kind": "free",
+  "moves": 9,
+  "checks": {
+   "noJumps": {
+    "pass": true,
+    "maxSpeed_cm_s": 50.4
+   },
+   "pitcherClearsRim": {
+    "pass": true,
+    "stepsWithFlow": 223,
+    "stepsHeightRaisedToClear": 18
+   },
+   "toolInsideCup": {
+    "pass": true
+   },
+   "noVolumeWithoutFlow": {
+    "pass": true
+   },
+   "noWhiteWithoutFlow": {
+    "pass": true
+   },
+   "noChocolateWithoutSauce": {
+    "pass": true
+   },
+   "whiteOnlyNearStream": {
+    "pass": true,
+    "framesWithRemoteWhite": 0
+   },
+   "noSpill": {
+    "pass": true
+   },
+   "replayDeterministic": {
+    "pass": true,
+    "maxDiff": 0
+   },
+   "leftHandMirrors": {
+    "pass": true,
+    "iou": 1
+   },
+   "aimRight1cmMovesDesign": {
+    "pass": true,
+    "shift_cm": 0.84,
+    "iouWithCorrect": 0.567
+   },
+   "tooHighGivesLessWhite": {
+    "pass": true,
+    "area_cm2": 0,
+    "ofCorrect": 0
+   },
+   "tooFastChangesResult": {
+    "pass": true,
+    "iouWithCorrect": 0.681,
+    "fill": 1.13,
+    "spill": true
+   },
+   "milkTextureChangesResult": {
+    "pass": true,
+    "runnyIou": 0.24,
+    "dryIou": 0.609
+   },
+   "endsWithWhite": {
+    "pass": true,
+    "area_cm2": 24.21
+   }
+  },
+  "final": {
+   "area_cm2": 24.21,
+   "cx": -0.29,
+   "cy": -0.84,
+   "sym": 0.79,
+   "poured_ml": 183,
+   "seconds": 12.6
+  },
+  "pass": true
+ },
+ "art-tulip-rosetta": {
+  "id": "art-tulip-rosetta",
+  "kind": "free",
+  "moves": 12,
+  "checks": {
+   "noJumps": {
+    "pass": true,
+    "maxSpeed_cm_s": 18.5
+   },
+   "pitcherClearsRim": {
+    "pass": true,
+    "stepsWithFlow": 207,
+    "stepsHeightRaisedToClear": 36
+   },
+   "toolInsideCup": {
+    "pass": true
+   },
+   "noVolumeWithoutFlow": {
+    "pass": true
+   },
+   "noWhiteWithoutFlow": {
+    "pass": true
+   },
+   "noChocolateWithoutSauce": {
+    "pass": true
+   },
+   "whiteOnlyNearStream": {
+    "pass": true,
+    "framesWithRemoteWhite": 0
+   },
+   "noSpill": {
+    "pass": true
+   },
+   "replayDeterministic": {
+    "pass": true,
+    "maxDiff": 0
+   },
+   "leftHandMirrors": {
+    "pass": true,
+    "iou": 1
+   },
+   "aimRight1cmMovesDesign": {
+    "pass": true,
+    "shift_cm": 0.96,
+    "iouWithCorrect": 0.548
+   },
+   "tooHighGivesLessWhite": {
+    "pass": true,
+    "area_cm2": 0.6,
+    "ofCorrect": 0.04
+   },
+   "tooFastChangesResult": {
+    "pass": true,
+    "iouWithCorrect": 0.619,
+    "fill": 1.03,
+    "spill": true
+   },
+   "milkTextureChangesResult": {
+    "pass": true,
+    "runnyIou": 0.174,
+    "dryIou": 0.616
+   },
+   "endsWithWhite": {
+    "pass": true,
+    "area_cm2": 16.22
+   }
+  },
+  "final": {
+   "area_cm2": 16.22,
+   "cx": 0,
+   "cy": -1.45,
+   "sym": 0.995,
+   "poured_ml": 166,
+   "seconds": 12.2
+  },
+  "pass": true
+ },
+ "art-swan": {
+  "id": "art-swan",
+  "kind": "free",
+  "moves": 9,
+  "checks": {
+   "noJumps": {
+    "pass": true,
+    "maxSpeed_cm_s": 44.8
+   },
+   "pitcherClearsRim": {
+    "pass": true,
+    "stepsWithFlow": 227,
+    "stepsHeightRaisedToClear": 38
+   },
+   "toolInsideCup": {
+    "pass": true
+   },
+   "noVolumeWithoutFlow": {
+    "pass": true
+   },
+   "noWhiteWithoutFlow": {
+    "pass": true
+   },
+   "noChocolateWithoutSauce": {
+    "pass": true
+   },
+   "whiteOnlyNearStream": {
+    "pass": true,
+    "framesWithRemoteWhite": 0
+   },
+   "noSpill": {
+    "pass": true
+   },
+   "replayDeterministic": {
+    "pass": true,
+    "maxDiff": 0
+   },
+   "leftHandMirrors": {
+    "pass": true,
+    "iou": 1
+   },
+   "aimRight1cmMovesDesign": {
+    "pass": true,
+    "shift_cm": 0.98,
+    "iouWithCorrect": 0.555
+   },
+   "tooHighGivesLessWhite": {
+    "pass": true,
+    "area_cm2": 0.15,
+    "ofCorrect": 0.01
+   },
+   "tooFastChangesResult": {
+    "pass": true,
+    "iouWithCorrect": 0.611,
+    "fill": 1.09,
+    "spill": true
+   },
+   "milkTextureChangesResult": {
+    "pass": true,
+    "runnyIou": 0.203,
+    "dryIou": 0.624
+   },
+   "endsWithWhite": {
+    "pass": true,
+    "area_cm2": 17.31
+   }
+  },
+  "final": {
+   "area_cm2": 17.31,
+   "cx": -1.09,
+   "cy": -1.21,
+   "sym": 0.409,
+   "poured_ml": 175,
+   "seconds": 12.3
+  },
+  "pass": true
+ },
+ "art-double-swan": {
+  "id": "art-double-swan",
+  "kind": "free",
+  "moves": 17,
+  "checks": {
+   "noJumps": {
+    "pass": true,
+    "maxSpeed_cm_s": 47.8
+   },
+   "pitcherClearsRim": {
+    "pass": true,
+    "stepsWithFlow": 287,
+    "stepsHeightRaisedToClear": 53
+   },
+   "toolInsideCup": {
+    "pass": true
+   },
+   "noVolumeWithoutFlow": {
+    "pass": true
+   },
+   "noWhiteWithoutFlow": {
+    "pass": true
+   },
+   "noChocolateWithoutSauce": {
+    "pass": true
+   },
+   "whiteOnlyNearStream": {
+    "pass": true,
+    "framesWithRemoteWhite": 0
+   },
+   "noSpill": {
+    "pass": true
+   },
+   "replayDeterministic": {
+    "pass": true,
+    "maxDiff": 0
+   },
+   "leftHandMirrors": {
+    "pass": true,
+    "iou": 1
+   },
+   "aimRight1cmMovesDesign": {
+    "pass": true,
+    "shift_cm": 0.89,
+    "iouWithCorrect": 0.59
+   },
+   "tooHighGivesLessWhite": {
+    "pass": true,
+    "area_cm2": 0.23,
+    "ofCorrect": 0.01
+   },
+   "tooFastChangesResult": {
+    "pass": true,
+    "iouWithCorrect": 0.632,
+    "fill": 1.28,
+    "spill": true
+   },
+   "milkTextureChangesResult": {
+    "pass": true,
+    "runnyIou": 0.194,
+    "dryIou": 0.603
+   },
+   "endsWithWhite": {
+    "pass": true,
+    "area_cm2": 26.92
+   }
+  },
+  "final": {
+   "area_cm2": 26.92,
+   "cx": -0.31,
+   "cy": -1.11,
+   "sym": 0.801,
+   "poured_ml": 210,
+   "seconds": 16.7
+  },
+  "pass": true
+ },
+ "art-phoenix": {
+  "id": "art-phoenix",
+  "kind": "free",
+  "moves": 13,
+  "checks": {
+   "noJumps": {
+    "pass": true,
+    "maxSpeed_cm_s": 24
+   },
+   "pitcherClearsRim": {
+    "pass": true,
+    "stepsWithFlow": 224,
+    "stepsHeightRaisedToClear": 49
+   },
+   "toolInsideCup": {
+    "pass": true
+   },
+   "noVolumeWithoutFlow": {
+    "pass": true
+   },
+   "noWhiteWithoutFlow": {
+    "pass": true
+   },
+   "noChocolateWithoutSauce": {
+    "pass": true
+   },
+   "whiteOnlyNearStream": {
+    "pass": true,
+    "framesWithRemoteWhite": 0
+   },
+   "noSpill": {
+    "pass": true
+   },
+   "replayDeterministic": {
+    "pass": true,
+    "maxDiff": 0
+   },
+   "leftHandMirrors": {
+    "pass": true,
+    "iou": 1
+   },
+   "aimRight1cmMovesDesign": {
+    "pass": false,
+    "shift_cm": 0.42,
+    "iouWithCorrect": 0.474
+   },
+   "tooHighGivesLessWhite": {
+    "pass": true,
+    "area_cm2": 0.65,
+    "ofCorrect": 0.04
+   },
+   "tooFastChangesResult": {
+    "pass": true,
+    "iouWithCorrect": 0.524,
+    "fill": 1.13,
+    "spill": true
+   },
+   "milkTextureChangesResult": {
+    "pass": true,
+    "runnyIou": 0.21,
+    "dryIou": 0.5
+   },
+   "endsWithWhite": {
+    "pass": true,
+    "area_cm2": 16.12
+   }
+  },
+  "final": {
+   "area_cm2": 16.12,
+   "cx": 0.08,
+   "cy": -1.48,
+   "sym": 0.839,
+   "poured_ml": 183,
+   "seconds": 13.8
+  },
+  "pass": false
+ },
+ "art-etch-web": {
+  "id": "art-etch-web",
+  "kind": "etch",
+  "moves": 6,
+  "checks": {
+   "noJumps": {
+    "pass": true,
+    "maxSpeed_cm_s": 20.1
+   },
+   "pitcherClearsRim": {
+    "pass": true,
+    "stepsWithFlow": 206,
+    "stepsHeightRaisedToClear": 0
+   },
+   "toolInsideCup": {
+    "pass": true
+   },
+   "noVolumeWithoutFlow": {
+    "pass": true
+   },
+   "noWhiteWithoutFlow": {
+    "pass": true
+   },
+   "noChocolateWithoutSauce": {
+    "pass": true
+   },
+   "whiteOnlyNearStream": {
+    "pass": true,
+    "framesWithRemoteWhite": 0
+   },
+   "noSpill": {
+    "pass": true
+   },
+   "replayDeterministic": {
+    "pass": true,
+    "maxDiff": 0
+   },
+   "leftHandMirrors": {
+    "pass": true,
+    "iou": 1
+   },
+   "aimRight1cmMovesDesign": {
+    "pass": true,
+    "shift_cm": 0.84,
+    "iouWithCorrect": 0.666
+   },
+   "tooHighGivesLessWhite": {
+    "pass": true,
+    "area_cm2": 0.45,
+    "ofCorrect": 0.02
+   },
+   "tooFastChangesResult": {
+    "pass": true,
+    "iouWithCorrect": 0.567,
+    "fill": 1.21,
+    "spill": true
+   },
+   "milkTextureChangesResult": {
+    "pass": true,
+    "runnyIou": 0.523,
+    "dryIou": 0.34
+   }
+  },
+  "final": {
+   "area_cm2": 27.81,
+   "cx": 0,
+   "cy": -0.05,
+   "sym": 1,
+   "poured_ml": 198,
+   "seconds": 23.9
+  },
+  "pass": true
+ },
+ "art-etch-star": {
+  "id": "art-etch-star",
+  "kind": "etch",
+  "moves": 6,
+  "checks": {
+   "noJumps": {
+    "pass": true,
+    "maxSpeed_cm_s": 31
+   },
+   "pitcherClearsRim": {
+    "pass": true,
+    "stepsWithFlow": 206,
+    "stepsHeightRaisedToClear": 0
+   },
+   "toolInsideCup": {
+    "pass": true
+   },
+   "noVolumeWithoutFlow": {
+    "pass": true
+   },
+   "noWhiteWithoutFlow": {
+    "pass": true
+   },
+   "noChocolateWithoutSauce": {
+    "pass": true
+   },
+   "whiteOnlyNearStream": {
+    "pass": true,
+    "framesWithRemoteWhite": 0
+   },
+   "noSpill": {
+    "pass": true
+   },
+   "replayDeterministic": {
+    "pass": true,
+    "maxDiff": 0
+   },
+   "leftHandMirrors": {
+    "pass": true,
+    "iou": 1
+   },
+   "aimRight1cmMovesDesign": {
+    "pass": true,
+    "shift_cm": 0.85,
+    "iouWithCorrect": 0.668
+   },
+   "tooHighGivesLessWhite": {
+    "pass": true,
+    "area_cm2": 0.28,
+    "ofCorrect": 0.01
+   },
+   "tooFastChangesResult": {
+    "pass": true,
+    "iouWithCorrect": 0.581,
+    "fill": 1.21,
+    "spill": true
+   },
+   "milkTextureChangesResult": {
+    "pass": true,
+    "runnyIou": 0.516,
+    "dryIou": 0.327
+   }
+  },
+  "final": {
+   "area_cm2": 28.42,
+   "cx": 0,
+   "cy": -0.02,
+   "sym": 1,
+   "poured_ml": 198,
+   "seconds": 21.4
+  },
+  "pass": true
+ },
+ "art-etch-heart-chain": {
+  "id": "art-etch-heart-chain",
+  "kind": "etch",
+  "moves": 6,
+  "checks": {
+   "noJumps": {
+    "pass": true,
+    "maxSpeed_cm_s": 20.2
+   },
+   "pitcherClearsRim": {
+    "pass": true,
+    "stepsWithFlow": 206,
+    "stepsHeightRaisedToClear": 0
+   },
+   "toolInsideCup": {
+    "pass": true
+   },
+   "noVolumeWithoutFlow": {
+    "pass": true
+   },
+   "noWhiteWithoutFlow": {
+    "pass": true
+   },
+   "noChocolateWithoutSauce": {
+    "pass": true
+   },
+   "whiteOnlyNearStream": {
+    "pass": true,
+    "framesWithRemoteWhite": 0
+   },
+   "noSpill": {
+    "pass": true
+   },
+   "replayDeterministic": {
+    "pass": true,
+    "maxDiff": 0
+   },
+   "leftHandMirrors": {
+    "pass": true,
+    "iou": 1
+   },
+   "aimRight1cmMovesDesign": {
+    "pass": true,
+    "shift_cm": 0.84,
+    "iouWithCorrect": 0.666
+   },
+   "tooHighGivesLessWhite": {
+    "pass": true,
+    "area_cm2": 0.33,
+    "ofCorrect": 0.01
+   },
+   "tooFastChangesResult": {
+    "pass": true,
+    "iouWithCorrect": 0.569,
+    "fill": 1.21,
+    "spill": true
+   },
+   "milkTextureChangesResult": {
+    "pass": true,
+    "runnyIou": 0.521,
+    "dryIou": 0.339
+   }
+  },
+  "final": {
+   "area_cm2": 27.8,
+   "cx": 0.01,
+   "cy": -0.04,
+   "sym": 0.992,
+   "poured_ml": 198,
+   "seconds": 20.5
+  },
+  "pass": true
+ },
+ "art-etch-sun": {
+  "id": "art-etch-sun",
+  "kind": "etch",
+  "moves": 6,
+  "checks": {
+   "noJumps": {
+    "pass": true,
+    "maxSpeed_cm_s": 20.7
+   },
+   "pitcherClearsRim": {
+    "pass": true,
+    "stepsWithFlow": 206,
+    "stepsHeightRaisedToClear": 0
+   },
+   "toolInsideCup": {
+    "pass": true
+   },
+   "noVolumeWithoutFlow": {
+    "pass": true
+   },
+   "noWhiteWithoutFlow": {
+    "pass": true
+   },
+   "noChocolateWithoutSauce": {
+    "pass": true
+   },
+   "whiteOnlyNearStream": {
+    "pass": true,
+    "framesWithRemoteWhite": 0
+   },
+   "noSpill": {
+    "pass": true
+   },
+   "replayDeterministic": {
+    "pass": true,
+    "maxDiff": 0
+   },
+   "leftHandMirrors": {
+    "pass": true,
+    "iou": 1
+   },
+   "aimRight1cmMovesDesign": {
+    "pass": true,
+    "shift_cm": 0.79,
+    "iouWithCorrect": 0.691
+   },
+   "tooHighGivesLessWhite": {
+    "pass": true,
+    "area_cm2": 0.44,
+    "ofCorrect": 0.02
+   },
+   "tooFastChangesResult": {
+    "pass": true,
+    "iouWithCorrect": 0.588,
+    "fill": 1.21,
+    "spill": true
+   },
+   "milkTextureChangesResult": {
+    "pass": true,
+    "runnyIou": 0.562,
+    "dryIou": 0.386
+   }
+  },
+  "final": {
+   "area_cm2": 28.87,
+   "cx": 0,
+   "cy": -0.04,
+   "sym": 1,
+   "poured_ml": 198,
+   "seconds": 22.4
+  },
+  "pass": true
+ },
+ "art-etch-bear": {
+  "id": "art-etch-bear",
+  "kind": "etch",
+  "moves": 11,
+  "checks": {
+   "noJumps": {
+    "pass": true,
+    "maxSpeed_cm_s": 20
+   },
+   "pitcherClearsRim": {
+    "pass": true,
+    "stepsWithFlow": 215,
+    "stepsHeightRaisedToClear": 32
+   },
+   "toolInsideCup": {
+    "pass": true
+   },
+   "noVolumeWithoutFlow": {
+    "pass": true
+   },
+   "noWhiteWithoutFlow": {
+    "pass": true
+   },
+   "noChocolateWithoutSauce": {
+    "pass": true
+   },
+   "whiteOnlyNearStream": {
+    "pass": true,
+    "framesWithRemoteWhite": 0
+   },
+   "noSpill": {
+    "pass": true
+   },
+   "replayDeterministic": {
+    "pass": true,
+    "maxDiff": 0
+   },
+   "leftHandMirrors": {
+    "pass": true,
+    "iou": 1
+   },
+   "aimRight1cmMovesDesign": {
+    "pass": true,
+    "shift_cm": 0.96,
+    "iouWithCorrect": 0.502
+   },
+   "tooHighGivesLessWhite": {
+    "pass": true,
+    "area_cm2": 0.5,
+    "ofCorrect": 0.03
+   },
+   "tooFastChangesResult": {
+    "pass": true,
+    "iouWithCorrect": 0.469,
+    "fill": 1.14,
+    "spill": true
+   },
+   "milkTextureChangesResult": {
+    "pass": true,
+    "runnyIou": 0.276,
+    "dryIou": 0.429
+   }
+  },
+  "final": {
+   "area_cm2": 18.01,
+   "cx": 0.03,
+   "cy": -0.48,
+   "sym": 0.968,
+   "poured_ml": 185,
+   "seconds": 16.8
+  },
+  "pass": true
+ },
+ "art-etch-cat": {
+  "id": "art-etch-cat",
+  "kind": "etch",
+  "moves": 6,
+  "checks": {
+   "noJumps": {
+    "pass": true,
+    "maxSpeed_cm_s": 35.1
+   },
+   "pitcherClearsRim": {
+    "pass": true,
+    "stepsWithFlow": 183,
+    "stepsHeightRaisedToClear": 0
+   },
+   "toolInsideCup": {
+    "pass": true
+   },
+   "noVolumeWithoutFlow": {
+    "pass": true
+   },
+   "noWhiteWithoutFlow": {
+    "pass": true
+   },
+   "noChocolateWithoutSauce": {
+    "pass": true
+   },
+   "whiteOnlyNearStream": {
+    "pass": true,
+    "framesWithRemoteWhite": 0
+   },
+   "noSpill": {
+    "pass": true
+   },
+   "replayDeterministic": {
+    "pass": true,
+    "maxDiff": 0
+   },
+   "leftHandMirrors": {
+    "pass": true,
+    "iou": 1
+   },
+   "aimRight1cmMovesDesign": {
+    "pass": true,
+    "shift_cm": 1.03,
+    "iouWithCorrect": 0.579
+   },
+   "tooHighGivesLessWhite": {
+    "pass": true,
+    "area_cm2": 0.26,
+    "ofCorrect": 0.02
+   },
+   "tooFastChangesResult": {
+    "pass": true,
+    "iouWithCorrect": 0.564,
+    "fill": 1.01,
+    "spill": true
+   },
+   "milkTextureChangesResult": {
+    "pass": true,
+    "runnyIou": 0.283,
+    "dryIou": 0.356
+   }
+  },
+  "final": {
+   "area_cm2": 16.45,
+   "cx": 0,
+   "cy": -0.32,
+   "sym": 1,
+   "poured_ml": 161,
+   "seconds": 17
+  },
+  "pass": true
+ },
+ "art-colour": {
+  "id": "art-colour",
+  "kind": "colour",
+  "moves": 8,
+  "checks": {
+   "noJumps": {
+    "pass": true,
+    "maxSpeed_cm_s": 20.1
+   },
+   "pitcherClearsRim": {
+    "pass": true,
+    "stepsWithFlow": 184,
+    "stepsHeightRaisedToClear": 11
+   },
+   "toolInsideCup": {
+    "pass": true
+   },
+   "noVolumeWithoutFlow": {
+    "pass": true
+   },
+   "noWhiteWithoutFlow": {
+    "pass": true
+   },
+   "noChocolateWithoutSauce": {
+    "pass": true
+   },
+   "whiteOnlyNearStream": {
+    "pass": true,
+    "framesWithRemoteWhite": 0
+   },
+   "noSpill": {
+    "pass": true
+   },
+   "replayDeterministic": {
+    "pass": true,
+    "maxDiff": 0
+   },
+   "leftHandMirrors": {
+    "pass": true,
+    "iou": 1
+   },
+   "aimRight1cmMovesDesign": {
+    "pass": true,
+    "shift_cm": 0.61,
+    "iouWithCorrect": 0.604
+   },
+   "tooHighGivesLessWhite": {
+    "pass": true,
+    "area_cm2": 5.48,
+    "ofCorrect": 0.35
+   },
+   "tooFastChangesResult": {
+    "pass": true,
+    "iouWithCorrect": 0.658,
+    "fill": 0.95,
+    "spill": false
+   },
+   "milkTextureChangesResult": {
+    "pass": true,
+    "runnyIou": 0.489,
+    "dryIou": 0.596
+   }
+  },
+  "final": {
+   "area_cm2": 15.7,
+   "cx": 0,
+   "cy": -0.57,
+   "sym": 1,
+   "poured_ml": 150,
+   "seconds": 19.2
+  },
+  "pass": true
+ },
+ "art-3d-bear": {
+  "id": "art-3d-bear",
+  "kind": "sculpt",
+  "moves": 7,
+  "checks": {
+   "noJumps": {
+    "pass": true,
+    "maxSpeed_cm_s": 45.8
+   },
+   "pitcherClearsRim": {
+    "pass": true,
+    "stepsWithFlow": 192,
+    "stepsHeightRaisedToClear": 6
+   },
+   "toolInsideCup": {
+    "pass": true
+   },
+   "noVolumeWithoutFlow": {
+    "pass": true
+   },
+   "noWhiteWithoutFlow": {
+    "pass": true
+   },
+   "noChocolateWithoutSauce": {
+    "pass": true
+   },
+   "whiteOnlyNearStream": {
+    "pass": true,
+    "framesWithRemoteWhite": 0
+   },
+   "noSpill": {
+    "pass": true
+   },
+   "replayDeterministic": {
+    "pass": true,
+    "maxDiff": 0
+   },
+   "leftHandMirrors": {
+    "pass": true,
+    "iou": 1
+   },
+   "runnyFoamStandsLower": {
+    "pass": true,
+    "height_cm": 1.51,
+    "runny_cm": 0.66
+   },
+   "raisedFoamPresent": {
+    "pass": true,
+    "height_cm": 1.51
+   },
+   "aimRight1cmMovesPouredBase": {
+    "pass": true,
+    "shift_cm": 1.01
+   }
+  },
+  "final": {
+   "area_cm2": 27.08,
+   "cx": 0,
+   "cy": -0.08,
+   "sym": 1,
+   "poured_ml": 169,
+   "seconds": 20.6
+  },
+  "pass": true
+ }
+}
