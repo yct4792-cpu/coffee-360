@@ -177,3 +177,43 @@ label.fl{display:block;margin-bottom:6px}label.fl select{display:block;width:100
 .chips.wrap{flex-wrap:wrap}
 body[data-lang=both] .fixes dt>.en,body[data-lang=both] .fixes dd>.en,body[data-lang=both] ol.method li>.en{display:block}
 body[data-lang=both] .fixes dt>.zh+.en::before,body[data-lang=both] .fixes dd>.zh+.en::before,body[data-lang=both] ol.method li>.zh+.en::before{content:none}
+/* ---------- V2.1 latte art trainer ---------- */
+#simbox.atr-box{padding:8px;background:#fbf8f3}
+.atr{display:flex;flex-direction:column;gap:8px}
+.atr button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;min-height:36px;cursor:pointer;color:inherit}
+.atr button.on{background:#7a4a2a;color:#fff;border-color:#7a4a2a}
+.atr-tabs,.atr-opts,.atr .row{display:flex;flex-wrap:wrap;gap:6px}
+.atr-tabs button{flex:1;font-weight:600}
+.atr-banner{background:#fff1e6;border:1px solid #f0b27a;border-radius:12px;padding:8px 10px;font-size:.92em}
+.atr-views{display:flex;flex-direction:column;align-items:center;gap:6px}
+.atr-ov canvas{display:block;border-radius:14px;background:#2a1a10;touch-action:none}
+.atr-sv canvas{display:block;border-radius:12px;background:#f3ede4}
+.atr-bar{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}
+.atr-bar .big{min-width:56px;font-size:1.1em}
+.atr-bar select,.atr select{font:inherit;border:1px solid var(--line);border-radius:10px;padding:5px;background:#fff}
+.atr-scrub{display:flex;gap:8px;align-items:center}.atr-scrub input{flex:1}.atr-scrub output{font-variant-numeric:tabular-nums;font-size:.85em;min-width:84px;text-align:right}
+.atr-cue{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-height:84px}
+.atr-cue .mv{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.atr-cue em{font-style:normal;background:#7a4a2a;color:#fff;border-radius:8px;padding:0 6px;font-size:.85em}
+.atr-cue .tool{margin-left:auto;font-size:.8em;opacity:.7}.atr-cue p{margin:.35em 0}.atr-cue .fail{font-size:.88em;color:#8a3b12}
+.atr-read{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
+.atr-read span{background:#fff;border:1px solid var(--line);border-radius:10px;padding:5px 8px;display:flex;flex-direction:column}
+.atr-read small{opacity:.7;font-size:.78em}.atr-read b{font-variant-numeric:tabular-nums}
+.atr-prac{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.atr-prac label{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.atr-prac input[type=range]{flex:1;min-width:140px}
+.atr-prac .btn.big{min-width:150px;font-weight:700}.atr-prac .btn.on{background:#c4610a;color:#fff}
+.atr-prac .fb p{margin:.3em 0}
+.atr-mist h4,.atr-setup h4{margin:.4em 0}.atr .chip.ok{border-color:#3a8a4a}
+.atr-setup{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.atr-setup h3{margin:.2em 0 .4em}.atr-setup .status{background:#fff8d6;border-radius:8px;padding:6px 8px}
+.atr-setup .sl{display:flex;flex-direction:column;gap:6px}.atr-setup .sl label{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.atr-setup ul.src{padding-left:1.1em}.atr-setup ul.src small{opacity:.75}
+@media (min-width:860px){.atr-views{flex-direction:row;align-items:flex-start;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.atr *{transition:none!important}}
+
+/* ---------- no-WebGL step panel ---------- */
+.nogl{padding:14px;display:flex;flex-direction:column;gap:8px;height:100%;overflow:auto;background:#f6efe6}
+.nogl .ng-e{font-size:56px;text-align:center}.nogl .ng-k{font-weight:700;text-align:center;margin:0}
+.ng-chain{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0;justify-content:center}
+.ng-chain li{border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:#fff;font-size:.88em}
+.ng-chain li.done{background:var(--pri-s)}.ng-chain li.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1d6fd8;outline-offset:2px}

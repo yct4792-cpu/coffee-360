@@ -4,7 +4,20 @@
   var H = window.H360;
   var view = document.getElementById('view'), nav = document.getElementById('nav');
   var sim = null, lang = 'both';
-  try { lang = localStorage.getItem('cf360-lang') || 'both'; } catch (e) {}
+  /* ---------- saved progress: one versioned record on this device only (no cloud sync) ---------- */
+  var STORE = 'cf360-v2', store = { v: 2, lang: 'both', best: 0 }, storeOk = true;
+  try {
+    var raw = localStorage.getItem(STORE);
+    if (raw) store = Object.assign(store, JSON.parse(raw));
+    else { /* migrate the V1 keys once */
+      var ol = localStorage.getItem('cf360-lang'), ob = +localStorage.getItem('cf360-best') || 0;
+      if (ol) store.lang = ol; if (ob) store.best = ob;
+      localStorage.setItem(STORE, JSON.stringify(store));
+    }
+  } catch (e) { storeOk = false; }
+  function save() { try { localStorage.setItem(STORE, JSON.stringify(store)); storeOk = true; } catch (e) { storeOk = false; } }
+  lang = /^(zh|en|both)$/.test(store.lang) ? store.lang : 'both';
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 
   var ROOMS = [
     ['bean', '🫘', '从咖啡豆开始|Bean to grounds'], ['brew', '🫖', '冲煮方法|Brew methods'], ['espresso', '☕', '意式浓缩饮品|Espresso drinks'],
@@ -29,12 +42,18 @@
 
   /* ---------- language ---------- */
   function setLang(l) {
-    lang = l; try { localStorage.setItem('cf360-lang', l); } catch (e) {}
+    lang = l; store.lang = l; save();
     document.body.dataset.lang = l;
     document.documentElement.lang = l === 'en' ? 'en' : 'zh';
     $$('#langs button').forEach(function (b) { b.classList.toggle('on', b.dataset.l === l); });
   }
-  $$('#langs button').forEach(function (b) { b.onclick = function () { setLang(b.dataset.l); route(); }; });
+  /* the page holds both languages, so a switch changes only what CSS shows. Canvas words are redrawn in place;
+     a 3D lesson (whose labels are textures) is rebuilt and returned to the same step and scroll position. */
+  $$('#langs button').forEach(function (b) { b.onclick = function () {
+    setLang(b.dataset.l);
+    if (sim && sim.trainer) sim.trainer.redraw();
+    else if (sim && sim.S) { var k = sim.S.step, y = window.scrollY, pl = sim.st && sim.st.playing; route(true); if (sim && sim.go) { sim.go(k, 0); if (!pl && sim.play) sim.play(false); } window.scrollTo(0, y); }
+  }; });
 
   /* ---------- pieces ---------- */
   function items() { return H.items.filter(function (i) { return !i.special; }); }
@@ -43,7 +62,7 @@
   }
   function quizBlock(q, n) {
     var order = q[1].map(function (_, i) { return i; });
-    order.sort(function () { return Math.random() - 0.5; });
+    shuffle(order);
     return '<div class="quiz"><p class="qq"><i>' + n + '</i> ' + B(q[0]) + '</p>' + order.map(function (i) {
       return '<button type="button" data-ok="' + (i === q[2] ? 1 : 0) + '">' + B(q[1][i]) + '</button>';
     }).join('') + '<p class="why" hidden>' + B(q[3]) + '</p></div>';
@@ -148,7 +167,7 @@
       (it.method ? '<section><h2>' + B('一步一步做|Step by step') + '</h2><ol class="method">' + it.method.map(function (s) { return '<li>' + B(s) + '</li>'; }).join('') + '</ol>' + (it.gear ? '<p><b>' + B('需要|You need') + ':</b> ' + B(it.gear) + '</p>' : '') + '</section>' : '') +
       '<section><h2>' + B('原理|The science') + '</h2><p>' + B(it.how) + '</p><h3>' + B('3D 演示步骤|In the 3D view') + '</h3><ol class="how">' + it.steps.map(function (s, k) { return '<li data-i="' + k + '">' + B(s.c) + '</li>'; }).join('') + '</ol></section>' +
       (it.fixes ? '<section><h2>' + B('常见问题与调整|Problems and fixes') + '</h2><dl class="fixes">' + it.fixes.map(function (f) { return '<div><dt>' + B(f[0]) + '</dt><dd>' + B(f[1]) + '</dd></div>'; }).join('') + '</dl></section>' : '') +
-      (it.year ? '<section><h2>' + B('历史|History') + '</h2><p><b>' + it.year + '</b> · ' + B(it.place[0]) + '</p><p>' + B(it.hist) + '</p></section>' : '') +
+      (it.year ? '<section><h2>' + B('历史|History') + '</h2><p><b>' + it.year + '</b>' + (it.yearKind ? ' (' + B(it.yearKind) + ')' : '') + ' · ' + B(it.place[0]) + '</p><p>' + B(it.hist) + '</p></section>' : '') +
       '<section><h2>' + B('趣味知识|Fun facts') + '</h2><ul>' + it.facts.map(function (f) { return '<li>' + B(f) + '</li>'; }).join('') + '</ul></section>' +
       '<section class="safe"><h2>⚠️ ' + B('安全|Safety') + '</h2><p>' + B(it.safety) + '</p><p><b>' + B('热水和蒸汽会烫伤。小朋友要在大人陪同下才靠近热饮，咖啡因也不适合小孩。|Hot water and steam burn. Children stay near hot drinks only with an adult, and caffeine is not for young children.') + '</b></p></section>' +
       '<section id="quizzes"><h2>' + B('小测验|Quiz') + ' <span id="score"></span></h2>' + it.quiz.map(function (q, k) { return quizBlock(q, k + 1); }).join('') + '</section>' +
@@ -158,7 +177,31 @@
     wireQuiz($('#quizzes'), function (got, n, total) { $('#score').textContent = '⭐ ' + got + ' / ' + total; });
 
     var stage = $('#stage'), box = $('#simbox');
-    if (!H.webgl()) { stage.innerHTML = '<p class="note pad">' + B('这台设备无法显示 3D（WebGL 未开启）。文字与测验仍可使用。|This device cannot show 3D (WebGL is off). Text and quiz still work.') + '</p>'; return; }
+    if (it.trainer && H.ArtTrainer) {
+      try { var tr = H.ArtTrainer.mount(box, it, { B: B, tx: tx }); sim = { stop: tr.destroy, trainer: tr }; H.current = sim; } catch (e) { console.error(e); box.innerHTML = '<p class="note pad">' + B('练习器无法载入。文字与测验仍可使用。|The trainer could not load. Text and quiz still work.') + '</p>'; }
+      return;
+    }
+    if (!H.webgl()) {
+      /* no WebGL: a working step-by-step panel with the same steps, buttons and quiz; 3D-only controls are hidden */
+      $$('#modes, .ov.tr, .ov.br', box).forEach(function (e) { e.remove(); });
+      var k2 = 0, sb = $$('#steps button'), hl = $$('.how li'), ch2 = $$('.chain span');
+      $('#pp').hidden = true; $('#spd').hidden = true;
+      var show = function (k) {
+        k2 = Math.max(0, Math.min(it.steps.length - 1, k)); var s2 = it.steps[k2], cur = s2.chain == null ? Math.min(k2, it.chain.length - 1) : s2.chain;
+        stage.innerHTML = '<div class="nogl"><div class="ng-e" aria-hidden="true">' + it.e + '</div><p class="ng-k">' + B('第 ' + (k2 + 1) + ' 步，共 ' + it.steps.length + ' 步|Step ' + (k2 + 1) + ' of ' + it.steps.length) + ' · ' + B(it.chain[cur]) + '</p>' +
+          '<ol class="ng-chain">' + it.chain.map(function (c, j) { return '<li class="' + (j < cur ? 'done' : j === cur ? 'on' : '') + '">' + B(c) + '</li>'; }).join('') + '</ol>' +
+          '<p class="note">' + B('这台设备没有 3D（WebGL 未开启），这里用文字和步骤图代替。|This device has no 3D (WebGL is off), so the steps are shown as text and a simple diagram.') + '</p></div>';
+        $('#cap').innerHTML = '<em>' + (k2 + 1) + '/' + it.steps.length + '</em><p>' + B(s2.c) + '</p>';
+        sb.forEach(function (b2, j) { b2.classList.toggle('on', j === k2); b2.classList.toggle('done', j < k2); b2.firstChild.style.width = j <= k2 ? '100%' : '0'; });
+        hl.forEach(function (li, j) { li.classList.toggle('on', j === k2); });
+        ch2.forEach(function (e2, j) { e2.classList.toggle('on', j === cur); });
+      };
+      $('#pre').onclick = function () { show(k2 - 1); }; $('#nx').onclick = function () { show(k2 + 1); }; $('#re').onclick = function () { show(0); };
+      sb.forEach(function (b2) { b2.onclick = function () { show(+b2.dataset.i); }; });
+      hl.forEach(function (li) { li.onclick = function () { show(+li.dataset.i); box.scrollIntoView({ behavior: 'smooth' }); }; });
+      var cv0 = $('#ctrl'); if (cv0) cv0.closest('.slider').hidden = true; $$('input[data-mx]').forEach(function (x) { x.closest('.slider').hidden = true; });
+      show(0); return;
+    }
     var stepBtns = $$('#steps button'), how = $$('.how li'), chain = $$('.chain span');
     var hooks = {
       text: tx,
@@ -224,7 +267,8 @@
   function home() {
     var all = items();
     var pick = all.length ? all[Math.floor(Math.random() * all.length)] : null;
-    view.innerHTML = '<div class="hero"><h1>' + B('咖啡 360|Coffee 360') + '</h1><p>' + B('从一颗咖啡豆到一杯咖啡：' + all.length + ' 个会动的 3D 冲煮模拟，可调研磨、粉量、水温和时间，看 X 光透视、显微镜下的萃取和小测验。|From one bean to the cup: ' + all.length + ' moving 3D brews. Change grind, dose, water temperature and time, and see X-ray views, extraction under the microscope and a quiz.') + '</p></div>' +
+    view.innerHTML = '<div class="hero"><h1>' + B('咖啡 360|Coffee 360') + '</h1><p>' + B('从一颗咖啡豆到一杯咖啡：' + all.length + ' 堂互动咖啡课，可调研磨、粉量、水温和时间，练习拉花，看 X 光透视、显微镜下的萃取和小测验。|From one bean to the cup: ' + all.length + ' interactive coffee lessons. Change grind, dose, water temperature and time, practise latte art, and see X-ray views, extraction under the microscope and a quiz.') + '</p>' +
+      '<input id="gq" type="search" placeholder="🔍 搜索全部课程 search all lessons" aria-label="Search all lessons"></div>' +
       '<div class="tools2"><a class="journey" href="#tools-calc"><span>🧮</span><div><b>' + B('冲煮计算器|Brew calculator') + '</b><small>' + B('选方法和杯数，得出粉量、水量、研磨和时间|Pick a method and cups, get dose, water, grind and time') + '</small></div></a>' +
       '<a class="journey" href="#tools-fix"><span>🩺</span><div><b>' + B('咖啡哪里不对？|Fix my coffee') + '</b><small>' + B('酸、苦、淡、没有奶泡……一步一步修正|Sour, bitter, weak, flat foam: what to change') + '</small></div></a></div>' +
       '<h2>' + B('按类别找|Find by family') + '</h2><div class="rooms">' + ROOMS.map(function (r) {
@@ -233,6 +277,7 @@
       }).join('') + '</div>' +
       (pick ? '<h2>' + B('今天试试|Try one') + '</h2><div class="cards one">' + card(pick) + '</div>' : '') +
       '<div class="row"><button type="button" class="btn" id="install" hidden>⬇️ ' + B('安装到手机|Install app') + '</button><a class="btn ghost" href="#about">ℹ️ ' + B('关于与说明|About and notes') + '</a></div>';
+    $('#gq').onkeydown = function (e) { if (e.key === 'Enter') { q = this.value; location.hash = '#list'; } };
     var ib = $('#install');
     if (deferred) { ib.hidden = false; ib.onclick = function () { deferred.prompt(); deferred = null; ib.hidden = true; }; }
   }
@@ -245,10 +290,11 @@
       }).join('') + '</div><p class="note" id="count"></p><div class="cards" id="cards"></div>';
     function fill() {
       var s = q.trim().toLowerCase();
-      var list = all.filter(function (i) { return (!room || i.room === room || s) && (!s || (i.n + ' ' + i.id + ' ' + i.wiki.join(' ') + ' ' + i.what).toLowerCase().indexOf(s) >= 0); });
+      var list = all.filter(function (i) { return (!room || i.room === room) && (!s || (i.n + ' ' + i.id + ' ' + i.wiki.join(' ') + ' ' + i.what).toLowerCase().indexOf(s) >= 0); });
       if (s) list.sort(function (a, b) { return (b.n.toLowerCase().indexOf(s) >= 0) - (a.n.toLowerCase().indexOf(s) >= 0); });
       $('#cards').innerHTML = list.map(card).join('');
-      $('#count').textContent = list.length + ' / ' + all.length;
+      var inRoom = room ? all.filter(function (i) { return i.room === room; }).length : all.length;
+      $('#count').innerHTML = list.length + ' / ' + inRoom + (room && s ? ' · <a href="#list">' + B('在全部课程里搜索|Search all lessons') + '</a>' : '');
     }
     $('#q').oninput = function () { q = this.value; fill(); };
     fill();
@@ -276,15 +322,16 @@
   function quizPage() {
     var pool = [];
     items().forEach(function (it) { it.quiz.forEach(function (qq) { pool.push([it, qq]); }); });
-    pool.sort(function () { return Math.random() - 0.5; });
-    var ten = pool.slice(0, 10);
-    var best = 0; try { best = +localStorage.getItem('cf360-best') || 0; } catch (e) {}
-    view.innerHTML = '<h1>' + B('咖啡大挑战|Big coffee quiz') + '</h1><p><b id="score">⭐ 0 / 10</b> <span class="note">' + B('最高分|Best') + ': ' + best + '</span></p><div id="quizzes">' + ten.map(function (p, k) {
+    shuffle(pool);
+    var ten = [], seen = {};
+    for (var pi = 0; pi < pool.length && ten.length < 10; pi++) { var key = String(pool[pi][1][0]).toLowerCase(); if (seen[key]) continue; seen[key] = 1; ten.push(pool[pi]); }
+    var best = store.best || 0;
+    view.innerHTML = '<h1>' + B('咖啡大挑战|Big coffee quiz') + '</h1><p><b id="score">⭐ 0 / 10</b> <span class="note">' + B('最高分|Best') + ': <b id="best">' + best + '</b>' + (storeOk ? '' : ' · ' + B('这台设备不能保存成绩|This device cannot save scores')) + '</span></p><div id="quizzes">' + ten.map(function (p, k) {
       return '<div class="qi"><a href="#i-' + p[0].id + '">' + p[0].e + ' ' + B(p[0].n) + ' ›</a>' + quizBlock(p[1], k + 1) + '</div>';
     }).join('') + '</div><div class="row"><button type="button" class="btn" id="again">↻ ' + B('换一组题目|New questions') + '</button></div>';
     wireQuiz($('#quizzes'), function (got, n, total) {
       $('#score').textContent = '⭐ ' + got + ' / ' + total;
-      if (got > best) { try { localStorage.setItem('cf360-best', got); } catch (e) {} }
+      if (got > best) { best = got; store.best = got; save(); $('#best').textContent = got; }
     });
     $('#again').onclick = function () { quizPage(); window.scrollTo(0, 0); };
   }
@@ -300,7 +347,25 @@
       '<li>' + B('历史年份和地点很多是大约或传说，来自一般知识。|Many years and places are approximate or traditional stories, from general knowledge.') + '</li>' +
       '<li>' + B('维基、照片、视频和地图来自外部网站，需要网络，内容没有逐一看过。|Wikipedia, photos, videos and maps come from outside sites, need internet and were not reviewed one by one.') + '</li></ul></section>' +
       '<section class="safe"><h2>⚠️ ' + B('安全第一|Safety first') + '</h2><p>' + B('沸水、蒸汽棒和有压力的摩卡壶都会烫伤。摩卡壶不要装水超过安全阀，也不要在有压力时打开。咖啡因：孕妇、小孩和对咖啡因敏感的人要少喝或请教医生。|Boiling water, steam wands and pressurised moka pots can burn. Never fill a moka pot above its safety valve or open it while under pressure. Caffeine: pregnant people, children and people sensitive to caffeine should have less or ask a doctor.') + '</p></section>' +
-      '<section><h2>' + B('装到手机|Install on your phone') + '</h2><ul><li>Android (Chrome): ⋮ → ' + B('添加到主屏幕|Add to Home screen') + '</li><li>iPhone (Safari): ' + B('分享 → 添加到主屏幕|Share → Add to Home Screen') + '</li></ul></section>';
+      '<section><h2>' + B('装到手机|Install on your phone') + '</h2><ul><li>Android (Chrome): ⋮ → ' + B('添加到主屏幕|Add to Home screen') + '</li><li>iPhone (Safari): ' + B('分享 → 添加到主屏幕|Share → Add to Home Screen') + '</li></ul></section>' +
+      '<section><h2>' + B('你的进度|Your progress') + '</h2><p class="note">' + B('进度只保存在这台设备的浏览器里，不会同步到云端。|Progress is kept only in this browser on this device. It is not synced anywhere.') + '</p>' +
+      '<p>' + B('最高分|Best quiz score') + ': <b id="pbest">' + (store.best || 0) + '</b>' + (storeOk ? '' : ' · ' + B('这台设备不能保存|This device cannot save') ) + '</p>' +
+      '<div class="row"><button type="button" class="btn" id="pexp">⬇️ ' + B('导出|Export') + '</button><label class="btn ghost">⬆️ ' + B('导入|Import') + '<input type="file" id="pimp" accept="application/json,.json" hidden></label><button type="button" class="btn ghost" id="preset">🗑️ ' + B('清除进度|Reset progress') + '</button></div><p class="note" id="pmsg" aria-live="polite"></p></section>';
+    $('#pexp').onclick = function () {
+      var blob = new Blob([JSON.stringify(store, null, 1)], { type: 'application/json' }), a2 = document.createElement('a');
+      a2.href = URL.createObjectURL(blob); a2.download = 'coffee360-progress.json'; document.body.appendChild(a2); a2.click(); setTimeout(function () { URL.revokeObjectURL(a2.href); a2.remove(); }, 500);
+    };
+    $('#pimp').onchange = function () {
+      var f = this.files && this.files[0]; if (!f) return;
+      var rd = new FileReader(); rd.onload = function () {
+        try { var o = JSON.parse(rd.result); if (!o || typeof o !== 'object') throw 0; store.best = Math.max(0, Math.min(10, +o.best || 0)); if (/^(zh|en|both)$/.test(o.lang)) setLang(o.lang); save(); $('#pbest').textContent = store.best; $('#pmsg').innerHTML = B('已导入|Imported'); }
+        catch (e) { $('#pmsg').innerHTML = B('这个文件读不出来|That file could not be read'); }
+      }; rd.readAsText(f);
+    };
+    $('#preset').onclick = function () {
+      if (!window.confirm(tx('确定清除这台设备上的进度吗？|Clear your progress on this device?'))) return;
+      store = { v: 2, lang: lang, best: 0 }; save(); try { localStorage.removeItem('cf360-best'); } catch (e) {} $('#pbest').textContent = 0; $('#pmsg').innerHTML = B('已清除|Cleared');
+    };
   }
 
   /* ---------- tools: brew calculator and fix my coffee ---------- */
@@ -343,9 +408,9 @@
         var ratio = m[2] * [1.12, 1, 0.9][s], water = m[3] * n, dose = water / ratio;
         if (m[0] === 'espresso') { dose = 18 * n; water = dose * [2.5, 2, 1.5][s]; ratio = water / dose; }
         $('#cnv').textContent = n; $('#csv').innerHTML = B(['淡一点|Lighter', '标准|Standard', '浓一点|Stronger'][s]);
-        var rows = [['咖啡粉|Coffee', dose.toFixed(dose < 20 ? 1 : 0) + ' g'], [m[0] === 'espresso' ? '出液量|Yield in the cup|' : '水|Water', Math.round(water) + (m[0] === 'espresso' ? ' g' : ' ml')], ['比例|Ratio', '1:' + ratio.toFixed(1)], ['研磨|Grind', m[4]], ['水温|Water', m[5]], ['时间|Time', m[6]]];
+        var ex = m[0] === 'espresso', rows = [[ex ? '咖啡粉（总共）|Coffee (total)' : '咖啡粉|Coffee', dose.toFixed(dose < 20 ? 1 : 0) + ' g' + (ex && n > 1 ? ' = ' + n + ' × 18 g' : '')], [ex ? '出液量（总共）|Yield in the cups (total)' : '倒入的水|Water poured in', Math.round(water) + (ex ? ' g' + (n > 1 ? ' = ' + n + ' × ' + Math.round(water / n) + ' g' : '') : ' ml')], ['比例|Ratio', '1:' + ratio.toFixed(1)], ['研磨|Grind', m[4]], ['水温|Water', m[5]], ['时间|Time', m[6]]];
         $('#cout').innerHTML = rows.map(function (r) { return '<div><dt>' + B(r[0].split('|').slice(0, 2).join('|')) + '</dt><dd>' + B(r[1]) + '</dd></div>'; }).join('');
-        $('#cnote').innerHTML = B(m[0] === 'cold' ? '这是浓缩液：喝之前约 1:1 加水或加奶。|This is a concentrate: dilute about 1:1 with water or milk before drinking.' : m[0] === 'espresso' ? '每份约 18 g 粉的双份浓缩；用秤量出液的重量。|About 18 g per double shot; weigh what lands in the cup.' : m[0] === 'kopi' || m[0] === 'phin' ? '传统做法常加炼乳或糖，比例可以按口味。|Traditionally served with condensed milk or sugar; adjust to taste.' : '常见起点。先用这个，再按“咖啡哪里不对？”调整。|A common starting point. Start here, then adjust with Fix my coffee.');
+        $('#cnote').innerHTML = B(m[0] === 'cold' ? '这是浓缩液：喝之前约 1:1 加水或加奶。|This is a concentrate: dilute about 1:1 with water or milk before drinking.' : m[0] === 'espresso' ? (n > 1 ? '要分开萃取 ' + n + ' 次双份，每次手柄里放 18 g 粉，不是一次放 ' + Math.round(dose) + ' g。' : '一次双份：手柄里放 18 g 粉。') + '出液量是杯里浓缩的重量，用秤量，不是加进去的水。|' + (n > 1 ? 'Pull ' + n + ' separate doubles with 18 g in the basket each time, not ' + Math.round(dose) + ' g at once. ' : 'One double: 18 g in the basket. ') + 'Yield is the weight of espresso in the cup, weighed on a scale, not water added.' : m[0] === 'kopi' || m[0] === 'phin' ? '传统做法常加炼乳或糖，比例可以按口味。|Traditionally served with condensed milk or sugar; adjust to taste.' : '常见起点。先用这个，再按“咖啡哪里不对？”调整。|A common starting point. Start here, then adjust with Fix my coffee.');
       };
       $('#cm').onchange = fill; $('#cn').oninput = fill; $('#cs').oninput = fill; fill();
     } else {
@@ -362,7 +427,7 @@
 
   /* ---------- router ---------- */
   var scroll = {}, prevHash = '';
-  function route() {
+  function route(keepScroll) {
     if (sim) { sim.stop(); sim = null; H.current = null; }
     closeModal(); document.body.classList.remove('has-fs');
     scroll[prevHash] = window.scrollY;
@@ -376,7 +441,7 @@
     else if (h === 'tools' || h.indexOf('tools-') === 0) { toolsPage(h.slice(6)); tab = 'tools'; }
     else home();
     $$('a', nav).forEach(function (a) { a.classList.toggle('on', a.dataset.t === tab); });
-    window.scrollTo(0, h.indexOf('list') === 0 ? scroll[h] || 0 : 0);
+    if (keepScroll !== true) window.scrollTo(0, h.indexOf('list') === 0 ? scroll[h] || 0 : 0);
     prevHash = h;
   }
   var deferred = null;
