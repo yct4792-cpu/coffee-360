@@ -207,7 +207,7 @@ body[data-lang=both] .fixes dt>.zh+.en::before,body[data-lang=both] .fixes dd>.z
 .atr-setup h3{margin:.2em 0 .4em}.atr-setup .status{background:#fff8d6;border-radius:8px;padding:6px 8px}
 .atr-setup .sl{display:flex;flex-direction:column;gap:6px}.atr-setup .sl label{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .atr-setup ul.src{padding-left:1.1em}.atr-setup ul.src small{opacity:.75}
-@media (min-width:860px){.atr-views{flex-direction:row;align-items:flex-start;justify-content:center}}
+.atr-views canvas{max-width:100%}
 @media (prefers-reduced-motion:reduce){.atr *{transition:none!important}}
 
 /* ---------- no-WebGL step panel ---------- */
